@@ -1,0 +1,58 @@
+/**
+ * OOPSBannerApp UC6 Static Functions
+ *
+ * Extracts multi-line character patterns into static methods to promote modularity,
+ * code reuse, and clean separation between data generation and rendering.
+ *
+ * @author Developer
+ * @version 6.0
+ */
+public class OOPSBannerApp {
+
+    public static String[] getPatternO() {
+        return new String[] {
+            "  ***  ",
+            " **   ** ",
+            "**     **",
+            "**     **",
+            "**     **",
+            " **   ** ",
+            "  ***  "
+        };
+    }
+
+    public static String[] getPatternP() {
+        return new String[] {
+            "****** ",
+            "**    **",
+            "**    **",
+            "****** ",
+            "**      ",
+            "**      ",
+            "**      "
+        };
+    }
+
+    public static String[] getPatternS() {
+        return new String[] {
+            " ***** ",
+            "**     ",
+            "**     ",
+            " ***** ",
+            "     **",
+            "**   **",
+            " ***** "
+        };
+    }
+
+    public static void main(String[] args) {
+        String[] o1 = getPatternO();
+        String[] o2 = getPatternO();
+        String[] p = getPatternP();
+        String[] s = getPatternS();
+
+        for (int i = 0; i < 7; i++) {
+            System.out.println(String.join(" ", o1[i], o2[i], p[i], s[i]));
+        }
+    }
+}
