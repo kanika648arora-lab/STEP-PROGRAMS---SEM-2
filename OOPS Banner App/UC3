@@ -1,0 +1,20 @@
+/**
+ * OOPSBannerApp UC3 Banner Display Application
+ *
+ * Refactors UC2 by using String.join() instead of the '+' concatenation operator
+ * to minimize intermediate string creations in memory.
+ *
+ * @author Developer
+ * @version 3.0
+ */
+public class OOPSBannerApp {
+    public static void main(String[] args) {
+        System.out.println(String.join(" ", "  ***  ", "  ***  ", "****** ", " ***** "));
+        System.out.println(String.join(" ", " **   ** ", " **   ** ", "**    **", "**     "));
+        System.out.println(String.join(" ", "**     **", "**     **", "**    **", "**     "));
+        System.out.println(String.join(" ", "**     **", "**     **", "****** ", " ***** "));
+        System.out.println(String.join(" ", "**     **", "**     **", "**      ", "     **"));
+        System.out.println(String.join(" ", " **   ** ", " **   ** ", "**      ", "**   **"));
+        System.out.println(String.join(" ", "  ***  ", "  ***  ", "**      ", " ***** "));
+    }
+}
