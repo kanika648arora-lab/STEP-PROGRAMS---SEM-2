@@ -1,0 +1,68 @@
+/**
+ * OOPSBannerApp UC7 Inner Class
+ *
+ * Encapsulates character patterns within a static inner class CharacterPatternMap.
+ * Uses object orientation to pair characters with their visual representations.
+ *
+ * @author Developer
+ * @version 7.0
+ */
+public class OOPSBannerApp {
+
+    static class CharacterPatternMap {
+        private char character;
+        private String[] pattern;
+
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
+        }
+    }
+
+    private static String[] findPattern(CharacterPatternMap[] maps, char ch) {
+        for (CharacterPatternMap map : maps) {
+            if (map.getCharacter() == ch) {
+                return map.getPattern();
+            }
+        }
+        return new String[7];
+    }
+
+    public static void main(String[] args) {
+        CharacterPatternMap[] charMaps = new CharacterPatternMap[] {
+            new CharacterPatternMap('O', new String[]{
+                "  ***  ", " **   ** ", "**     **", "**     **", "**     **", " **   ** ", "  ***  "
+            }),
+            new CharacterPatternMap('P', new String[]{
+                "****** ", "**    **", "**    **", "****** ", "**      ", "**      ", "**      "
+            }),
+            new CharacterPatternMap('S', new String[]{
+                " ***** ", "**     ", "**     ", " ***** ", "     **", "**   **", " ***** "
+            })
+        };
+
+        String word = "OOPS";
+        int totalRows = 7;
+
+        for (int row = 0; row < totalRows; row++) {
+            StringBuilder rowBuilder = new StringBuilder();
+            for (int col = 0; col < word.length(); col++) {
+                char target = word.charAt(col);
+                String[] pattern = findPattern(charMaps, target);
+                rowBuilder.append(pattern[row]);
+                if (col < word.length() - 1) {
+                    rowBuilder.append(" ");
+                }
+            }
+            System.out.println(rowBuilder.toString());
+        }
+    }
+}
