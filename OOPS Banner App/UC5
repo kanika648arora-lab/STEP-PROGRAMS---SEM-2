@@ -1,0 +1,26 @@
+/**
+ * OOPSBannerApp UC5 Array Initialization
+ *
+ * Combines array declaration and initialization into a single inline statement
+ * alongside String.join() calls to eliminate separate assignment statements.
+ *
+ * @author Developer
+ * @version 5.0
+ */
+public class OOPSBannerApp {
+    public static void main(String[] args) {
+        String[] bannerLines = {
+            String.join(" ", "  ***  ", "  ***  ", "****** ", " ***** "),
+            String.join(" ", " **   ** ", " **   ** ", "**    **", "**     "),
+            String.join(" ", "**     **", "**     **", "**    **", "**     "),
+            String.join(" ", "**     **", "**     **", "****** ", " ***** "),
+            String.join(" ", "**     **", "**     **", "**      ", "     **"),
+            String.join(" ", " **   ** ", " **   ** ", "**      ", "**   **"),
+            String.join(" ", "  ***  ", "  ***  ", "**      ", " ***** ")
+        };
+
+        for (String line : bannerLines) {
+            System.out.println(line);
+        }
+    }
+}
