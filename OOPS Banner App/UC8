@@ -1,0 +1,78 @@
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * OOPSBannerApp UC8 Map Collection
+ *
+ * Uses Java HashMap for O(1) character-to-pattern lookups and renders the banner 
+ * through a dedicated display function.
+ *
+ * @author Developer
+ * @version 8.0
+ */
+public class OOPSBannerApp {
+
+    private static Map<Character, String[]> initPatternMap() {
+        Map<Character, String[]> patternMap = new HashMap<>();
+
+        patternMap.put('O', new String[]{
+            "  ***  ",
+            " **   ** ",
+            "**     **",
+            "**     **",
+            "**     **",
+            " **   ** ",
+            "  ***  "
+        });
+
+        patternMap.put('P', new String[]{
+            "****** ",
+            "**    **",
+            "**    **",
+            "****** ",
+            "**      ",
+            "**      ",
+            "**      "
+        });
+
+        patternMap.put('S', new String[]{
+            " ***** ",
+            "**     ",
+            "**     ",
+            " ***** ",
+            "     **",
+            "**   **",
+            " ***** "
+        });
+
+        return patternMap;
+    }
+
+    public static void renderBanner(String text, Map<Character, String[]> patternMap) {
+        int bannerHeight = 7;
+
+        for (int row = 0; row < bannerHeight; row++) {
+            StringBuilder lineBuilder = new StringBuilder();
+            for (int col = 0; col < text.length(); col++) {
+                char ch = text.charAt(col);
+                String[] pattern = patternMap.get(ch);
+
+                if (pattern != null) {
+                    lineBuilder.append(pattern[row]);
+                } else {
+                    lineBuilder.append("       "); // 7-space fallback for unknown chars
+                }
+
+                if (col < text.length() - 1) {
+                    lineBuilder.append(" ");
+                }
+            }
+            System.out.println(lineBuilder.toString());
+        }
+    }
+
+    public static void main(String[] args) {
+        Map<Character, String[]> patternMap = initPatternMap();
+        renderBanner("OOPS", patternMap);
+    }
+}
